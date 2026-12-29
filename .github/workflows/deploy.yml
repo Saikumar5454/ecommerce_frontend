@@ -1,0 +1,17 @@
+name: frontend
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - run: npm run build
+        env:
+          VITE_API_URL: /api
+      # S3 sync and CloudFront invalidation go here once AWS is set up
